@@ -1,0 +1,29 @@
+﻿@using CoffeeShop.Models;
+
+<li>
+    <input type="checkbox" @bind="Tarea.Completado"/>
+
+    <span style="@(Tarea.Completado ? "text-decoration: line-through;" : "")">
+        @Tarea.Titulo
+     </span>
+
+    <div>
+        <span>@Tarea.Titulo</span>
+        <button @onclick="NotificarEliminacion">Eliminar</button>
+    </div>
+</li>
+     
+
+@code {
+    [Parameter]
+    public TareaItem Tarea { get; set; } = new();
+
+    [Parameter]
+    public EventCallback<int> AltEliminar { get; set; }
+
+    private async Task NotificarEliminacion()
+    {
+            await AltEliminar.InvokeAsync(Tarea.Id);
+    }
+
+}

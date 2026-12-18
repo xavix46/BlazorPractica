@@ -1,0 +1,73 @@
+﻿@page "/tareas"
+@using CoffeeShop.Models
+
+<PageTitle>Lista Rápida de Tareas</PageTitle>
+<h3>Lista Rápida de tareas</h3>
+
+<div class="input-group mb-3">
+	<input class="form-control"
+			placeholder = "Escriba una tarea..."
+			@bind="NuevaTareaTitulo"
+			@bind:event="oninput" />
+	<button class="btn btn-primary"
+		@onclick="AgregarTarea"
+		disabled="@string.IsNullOrWhiteSpace(NuevaTareaTitulo)">
+		Agregar
+	</button>
+</div>
+
+
+<p>@if (tareas.Count == 0)
+	{
+		<div class="alert alert-info">
+			Todavia no tiene tareas. Agergar la primera arriba.
+		</div>
+	}
+	else
+	{
+		<p class="text-muted">
+			Pendientes: <strong>@tareas.Count(t => !t.Completado)</strong> de @tareas.Count
+		</p>
+		<ul class="list-group">
+			@foreach (var tarea in tareas)
+			{
+				<TaskItem Tarea="@tarea" AlEliminar="EliminarTarea"/>
+			}
+			</ul>	
+	}
+</p>
+
+<TaskSummary 
+	TotalTasks=@tareas.Count
+             CompletedTasks=@tareas.Count(t => t.Completado)
+             PendingTasks=@tareas.Count(t => !t.Completado)/>
+
+@code {
+	private string NuevaTareaTitulo = string.Empty;
+	private int siguienteID = 1;
+	private List<TareaItem> tareas = new();
+
+	private void AgregarTarea()
+	{
+		if (string.IsNullOrWhiteSpace(NuevaTareaTitulo)) return;
+
+		tareas.Add(new TareaItem
+			{
+				Id = siguienteID++,
+				Titulo = NuevaTareaTitulo.Trim(),
+				Completado = false
+			}
+		);
+
+		NuevaTareaTitulo = string.Empty;
+	}
+
+	private void EliminarTarea(int id)
+	{
+		var item = tareas.FirstOrDefault(t => t.Id == id);
+		if (item is not null)
+		{
+			tareas.Remove(item);
+		}
+    }
+}

@@ -1,0 +1,27 @@
+﻿@using CoffeeShop.Models;
+
+@page "/prueba-eventos"
+
+<h3>Prueba de envío de identificadores</h3>
+
+<TareaItemComponente Tarea="@tarea" 
+    AltEliminar="MostrarIdentificador"/>
+
+<p>@mensaje</p>
+
+@code {
+
+    private TareaItem tarea = new TareaItem
+    {
+        Id = 2,
+        Titulo = "Comprender parámetros",
+        Completado = false
+    };
+
+    private string mensaje = "Selecciona Eliminar.";
+
+    private void MostrarIdentificador(int id)
+    {
+        mensaje = $"Se solicitó eliminar la tarea con identificador {id}.";
+    }
+}
