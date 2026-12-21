@@ -1,25 +1,23 @@
-﻿@using CoffeeShop.Models
-
-@page "/mascota"
+﻿@page "/mascota"
 
 <h3>Panel de la mascota</h3>
 
 <button class="btn btn-primary"
 		@onclick="AgregarEnergia"
-		disabled="@(mascota.energia == 0)">
+		disabled="@(energia == 0)">
 	Agregar
 </button>
-<MascotaPanel @bind Energia="energia" />
+<MascotaPanel Energia="@energia" AlJugar="RestarEnergia" />
 @if (energia == 0)
 {
 	<p class="text-danger">La mascota está agotada.</p>
 }
 @code {
-	private Mascota mascota = new Mascota();
+
 	private int energia = 5;
 	private int energiaIngresada;
 
-	private void RestarEnergia() => energia = Math.Max(0, energiaIngresada);
+	private void RestarEnergia(int cantidad) => energia = Math.Max(0, energia - cantidad);
 
 
 	private void AgregarEnergia()

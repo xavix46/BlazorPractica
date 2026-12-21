@@ -13,6 +13,6 @@
 	private async Task NotificarJuego()
 	{
 		int nuevaEnergia = Math.Max(0, Energia--);
-		await AlJugar.InvokeAsync(nuevaEnergia);
+		await AlJugar.InvokeAsync(1);
 	}
 }
