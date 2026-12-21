@@ -1,0 +1,37 @@
+﻿
+<h3>Monitor de tareas</h3>
+
+@if (cargando)
+{
+    <p>Consultando información del servidor...</p>
+}
+else
+{
+    <h4>Lista de tareas</h4>
+
+    @foreach (var tarea in tareas)
+    {
+        <p>@tarea</p>
+    }
+}
+
+@code {
+    private bool cargando = true;
+    private List<string> tareas = new();
+
+    /*private override async Task OnInitializedAsync()
+    {
+        Console.Write("1. Consultando...");
+
+        await Task.Delay(1000);
+
+        tareas = new List<string>
+        {
+            "1. Matemática",
+            "2. Diseño y programación de software",
+            "3. Probabilidad"
+        };
+
+        Console.Write("2. Consulta finalizada");
+    }*/
+}
